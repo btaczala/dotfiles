@@ -3,6 +3,8 @@
 brew "llvm"
 brew "direnv"
 brew "atuin"
+brew "nushell"
+brew "starship"
 brew "cmake"
 brew "neovim"
 brew "cppman"

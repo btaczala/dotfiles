@@ -35,6 +35,24 @@
     ~/.config/autostart/albert.desktop:
         if: '[ `uname` = Linux ]'
         path: config/autostart/albert.desktop
+    ~/Library/Application Support/nushell/config.nu:
+        if: '[ `uname` = Darwin ]'
+        path: config/nushell/config.nu
+    ~/.config/nushell/config.nu:
+        if: '[ `uname` = Linux ]'
+        path: config/nushell/config.nu
+    ~/Library/Application Support/nushell/env.nu:
+        if: '[ `uname` = Darwin ]'
+        path: config/nushell/env.nu
+    ~/.config/nushell/env.nu:
+        if: '[ `uname` = Linux ]'
+        path: config/nushell/env.nu
+    ~/Library/Application Support/nushell/completions:
+        if: '[ `uname` = Darwin ]'
+        path: config/nushell/completions
+    ~/.config/nushell/completions:
+        if: '[ `uname` = Linux ]'
+        path: config/nushell/completions
     ~/Library/Application Support/lazygit/config.yml:
         if: '[ `uname` = Darwin ]'
         path: config/lazygit/config.yml
