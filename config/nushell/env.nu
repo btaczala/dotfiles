@@ -8,28 +8,28 @@ if ($nu.os-info.name == "macos") {
     path add /opt/homebrew/bin /opt/homebrew/sbin
     path add /opt/homebrew/opt/llvm/bin
 }
-path add ($env.HOME | path join ".cargo/bin")
-path add ($env.HOME | path join "dotfiles/bin")
-path add ($env.HOME | path join ".local/bin")
+path add ($nu.home-dir | path join ".cargo/bin")
+path add ($nu.home-dir | path join "dotfiles/bin")
+path add ($nu.home-dir | path join ".local/bin")
 
-$env.PYENV_ROOT = ($env.HOME | path join ".pyenv")
+$env.PYENV_ROOT = ($nu.home-dir | path join ".pyenv")
 if ($env.PYENV_ROOT | path join "bin" | path exists) {
     path add ($env.PYENV_ROOT | path join "bin")
     path add ($env.PYENV_ROOT | path join "shims")
 }
 
-$env.PATH = ($env.PATH | append ($env.HOME | path join ".docker/bin") | uniq)
+$env.PATH = ($env.PATH | append ($nu.home-dir | path join ".docker/bin") | uniq)
 
 $env.EDITOR = "nvim"
 $env.VISUAL = "nvim"
 $env.LANG = "en_US.UTF-8"
 $env.LC_ALL = "en_US.UTF-8"
-$env.VIFM = ($env.HOME | path join "dotfiles/config/vifm/vifmrc")
+$env.VIFM = ($nu.home-dir | path join "dotfiles/config/vifm/vifmrc")
 
 $env.CMAKE_EXPORT_COMPILE_COMMANDS = "ON"
 $env.CMAKE_GENERATOR = "Ninja Multi-Config"
 $env.HOMEBREW_NO_ENV_HINTS = "1"
-$env.CLAUDE_CODE_TMPDIR = ($env.HOME | path join ".local/share/claude/tmp/")
+$env.CLAUDE_CODE_TMPDIR = ($nu.home-dir | path join ".local/share/claude/tmp/")
 
 # Without LS_COLORS, nushell falls back to a built-in truecolor scheme made for
 # dark backgrounds (pale on Tokyo Night Day). Plain ANSI codes use the
@@ -48,8 +48,12 @@ if not ($fzf_opts | str contains "--color=16") {
     $env.FZF_DEFAULT_OPTS = ($"($fzf_opts) --color=16" | str trim)
 }
 
-$env.STARSHIP_CONFIG = ($env.HOME | path join "dotfiles/config/starship.toml")
+$env.STARSHIP_CONFIG = ($nu.home-dir | path join "dotfiles/config/starship.toml")
 
 if ($env.TERM_PROGRAM? == "rex") {
     $env.CLAUDE_CODE_FORCE_TERMINAL_IMAGES = "1"
 }
+
+# Per-OS additions; `source null` is a no-op.
+const os_env = if $nu.os-info.name == "windows" { $nu.default-config-dir | path join "windows/env.nu" } else { null }
+source $os_env

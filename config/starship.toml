@@ -12,3 +12,28 @@ disabled = true
 
 [line_break]
 disabled = true
+
+# atuin's nushell hook spawns a background job right before every prompt,
+# so the jobs count is never 0 under nu
+[jobs]
+disabled = true
+
+# No toolchain versions in the prompt
+[cmake]
+disabled = true
+
+# Venv name only while one is active; never runs python (pyenv shim is slow)
+[python]
+symbol = " "
+format = "via [${symbol}${virtualenv}]($style) "
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+# Shown over SSH; nerd-font glyph instead of the default emoji
+[hostname]
+ssh_symbol = " "
+
+# Hostname is enough to tell an SSH session apart
+[username]
+disabled = true

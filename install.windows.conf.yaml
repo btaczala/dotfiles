@@ -4,5 +4,8 @@
       create: true
 
 - link:
-    "%LOCALAPPDATA%\\nvim": config/nvim-mini
-
+    '%LOCALAPPDATA%\nvim': config/nvim
+    '%APPDATA%\nushell\config.nu': config/nushell/config.nu
+    '%APPDATA%\nushell\env.nu': config/nushell/env.nu
+    '%APPDATA%\nushell\completions': config/nushell/completions
+    '%APPDATA%\nushell\windows': config/nushell/windows
