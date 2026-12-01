@@ -22,6 +22,9 @@ disabled = true
 [cmake]
 disabled = true
 
+[nodejs]
+disabled = true
+
 # Venv name only while one is active; never runs python (pyenv shim is slow)
 [python]
 symbol = " "
