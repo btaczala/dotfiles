@@ -42,6 +42,7 @@ if (which atuin | is-not-empty) {
 # Completions
 source ($nu.default-config-dir | path join "completions/just.nu")
 use ($nu.default-config-dir | path join "completions/git-completions.nu") *
+use ($nu.default-config-dir | path join "completions/cmake-completions.nu") *
 
 # Aliases (ls stays nushell's structured `ls`; use ll for eza)
 alias gst = git status
