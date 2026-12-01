@@ -39,6 +39,25 @@ for key, direction in pairs(resize_keys) do
     end)
 end
 
+-- ─── Scrollback (Ctrl + u/d, half a page) ────────────────────────────────────
+-- Full-screen programs (nvim, less, Claude Code…) get the key's byte instead.
+-- At a shell prompt this replaces kill-line (ctrl+u) and EOF (ctrl+d).
+-- An action, not a key function: key functions can't queue client actions.
+rex.action {
+    name  = "scroll_or_key",
+    title = "Scroll Half Page (or Send Key in Full-Screen Apps)",
+    args  = { pages = "number", byte = "string" },
+    run   = function(ctx, args)
+        if panes.alt_screen(ctx.block_id) then
+            rex.block.call(panes.terminal, "write", { block_id = ctx.block_id, data = args.byte })
+            return
+        end
+        rex.client.queue("client.scroll.pages", { count = args.pages })
+    end,
+}
+rex.bind("ctrl+u", "scroll_or_key", { pages = -0.5, byte = "\21" })
+rex.bind("ctrl+d", "scroll_or_key", { pages = 0.5, byte = "\4" })
+
 -- ─── Actions ─────────────────────────────────────────────────────────────────
 
 rex.action {

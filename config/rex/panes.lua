@@ -16,6 +16,12 @@ function M.focused_nvim(block_id)
   return fg ~= nil and fg.name == "nvim"
 end
 
+-- True while a full-screen program (nvim, less, htop…) has the alternate screen.
+function M.alt_screen(block_id)
+  local m = rex.block.call(M.terminal, "modes", { block_id = block_id })
+  return m ~= nil and m.screen == "alternate"
+end
+
 -- Working directory of the foreground process, like kitty's --cwd=current.
 function M.cwd(block_id)
   local fg = foreground(block_id)
