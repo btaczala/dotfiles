@@ -67,4 +67,3 @@ def --wrapped claude-work [...args] {
 # Per-OS additions; `source null` is a no-op.
 const os_config = if $nu.os-info.name == "windows" { $nu.default-config-dir | path join "windows/config.nu" } else { null }
 source $os_config
-source ~/dotfiles/config/atuin/init.nu
