@@ -84,7 +84,7 @@ rex.action {
     end,
 }
 
--- Floating lazygit; closes when lazygit exits
+-- Floating lazygit; closes when lazygit exits. direnv exec loads .envrc, since no shell runs here
 rex.action {
     name  = "lazygit",
     title = "Lazygit",
@@ -94,7 +94,7 @@ rex.action {
             focus  = true,
             layout = rex.layout.block {
                 flavor  = panes.shell,
-                options = { command = { "lazygit" }, cwd = panes.cwd(ctx.block_id) },
+                options = { command = { "/opt/homebrew/bin/direnv", "exec", ".", "lazygit" }, cwd = panes.cwd(ctx.block_id) },
             },
         }
         if err ~= nil then error(err, 0) end
