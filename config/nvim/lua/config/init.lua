@@ -46,11 +46,7 @@ vim.api.nvim_create_autocmd('User', {
   callback = function() require('kitty-scrollback').setup() end,
 })
 
-require('neotest').setup({
-  adapters = {
-    require('neotest-ctest'),
-  },
-})
+require('config.neotest')
 
 require('neogit').setup({
   -- Match the global jkl; motion layout inside Neogit's status buffer.

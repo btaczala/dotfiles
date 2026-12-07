@@ -47,6 +47,7 @@ rex.action {
     name  = "scroll_or_key",
     title = "Scroll Half Page (or Send Key in Full-Screen Apps)",
     args  = { pages = "number", byte = "string" },
+    repeats = true,
     run   = function(ctx, args)
         if panes.alt_screen(ctx.block_id) then
             rex.block.call(panes.terminal, "write", { block_id = ctx.block_id, data = args.byte })
