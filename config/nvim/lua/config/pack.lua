@@ -1,3 +1,4 @@
+-- gitsigns.nvim is added in lua/config/init.lua (kept off the SMB mounts)
 vim.pack.add({
   'https://github.com/folke/tokyonight.nvim',
   'https://github.com/folke/which-key.nvim',
