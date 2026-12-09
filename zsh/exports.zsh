@@ -18,8 +18,6 @@ export SCCACHE_CACHE_SIZE="30G"
 export CMAKE_GENERATOR="Ninja Multi-Config"
 export HOMEBREW_NO_ENV_HINTS
 export PATH=$HOME/.local/bin/:$HOME/dotfiles/bin:$HOME/.cargo/bin/:$PATH
-export AUTO_NOTIFY_WHITELIST=("brew" "docker" "cmake" "just")
-export AUTO_NOTIFY_EXPIRE_TIME=40000
 
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
