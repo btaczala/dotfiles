@@ -1,4 +1,7 @@
-require('blink.cmp').setup({
+local blink = require('blink.cmp')
+-- v2 has no prebuilt release yet: builds the fuzzy matcher with cargo, a no-op once built for this commit.
+blink.build():pwait()
+blink.setup({
     keymap = { preset = 'super-tab', ['<CR>'] = { 'accept', 'fallback' } },
     sources = {
         default = { 'lsp', 'path', 'snippets', 'buffer' },

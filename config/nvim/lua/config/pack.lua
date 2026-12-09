@@ -11,8 +11,9 @@ vim.pack.add({
   'https://github.com/Civitasv/cmake-tools.nvim',
   'https://github.com/nvim-telescope/telescope.nvim',
   'https://github.com/nvim-telescope/telescope-ui-select.nvim',
-  'https://github.com/saghen/blink.cmp',
+  -- blink.cmp v2 (main) requires blink.lib
   'https://github.com/saghen/blink.lib',
+  'https://github.com/saghen/blink.cmp',
   'https://github.com/dchinmay2/clangd_extensions.nvim',
   'https://github.com/nvim-tree/nvim-web-devicons',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
