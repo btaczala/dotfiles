@@ -140,3 +140,11 @@ vim.filetype.add({
         ['.*%.justfile'] = 'just',
     },
 })
+
+-- Over SSH into Windows, ConPTY answers DA1 before the client answers the kitty keyboard query, so
+-- nvim enables modifyOtherKeys but resets kitty on exit: https://github.com/neovim/neovim/issues/37062
+if vim.fn.has('win32') == 1 then
+    vim.api.nvim_create_autocmd('VimLeave', {
+        callback = function() vim.api.nvim_ui_send('\27[>4;0m') end,
+    })
+end
