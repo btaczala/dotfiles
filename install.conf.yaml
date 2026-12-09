@@ -69,6 +69,21 @@
     ~/Library/LaunchAgents/com.bartek.ha-mcp-tunnel.plist:
         if: '[ `uname` = Darwin ]'
         path: config/launchd/com.bartek.ha-mcp-tunnel.plist
+    # Alfred syncs prefs via iCloud (shared by all Macs); iCloud keeps symlinks,
+    # so these resolve on every Mac with ~/dotfiles checked out.
+    # Secrets used by these workflows live in ~/.config/hass/env (not in the repo).
+    ~/Library/Mobile Documents/com~apple~CloudDocs/Alfred/Alfred.alfredpreferences/workflows/user.workflow.2D8BB591-EB57-4F2C-9232-B67E9311DE24:
+        if: '[ `uname` = Darwin ]'
+        path: alfred/workflows/dark-mode-toggle
+    ~/Library/Mobile Documents/com~apple~CloudDocs/Alfred/Alfred.alfredpreferences/workflows/user.workflow.843FE628-B7EC-48A2-806D-647F48D5148A:
+        if: '[ `uname` = Darwin ]'
+        path: alfred/workflows/personal
+    ~/Library/Mobile Documents/com~apple~CloudDocs/Alfred/Alfred.alfredpreferences/workflows/user.workflow.CDA740E1-2DF6-44E2-A078-215DC74BA267:
+        if: '[ `uname` = Darwin ]'
+        path: alfred/workflows/work
+    ~/Library/Mobile Documents/com~apple~CloudDocs/Alfred/Alfred.alfredpreferences/workflows/user.workflow.9665886D-50F1-4EB3-8C1F-232C8A6CC629:
+        if: '[ `uname` = Darwin ]'
+        path: alfred/workflows/dnd-stream-deck
     ~/.config/systemd/user/kitty-theme-sync.service:
         if: '[ `uname` = Linux ]'
         path: config/systemd/user/kitty-theme-sync.service

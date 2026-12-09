@@ -8,3 +8,6 @@ config/nvim/plugged
 dotbot/*
 esphome/secrets.yaml
 .playwright*
+
+# Alfred workflow user configuration (may hold secrets)
+alfred/workflows/*/prefs.plist

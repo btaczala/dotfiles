@@ -1,0 +1,42 @@
+#!/bin/bash
+# Push the system light/dark appearance to remote machines over SSH.
+# Usage: theme-push-remotes [dark|light|true|false]
+#   No argument: use this Mac's current appearance.
+# Called by the Alfred "Dark Mode Toggle" workflow after it flips the mode.
+# Sets an absolute state (never toggles) so machines can't drift apart.
+
+log="$HOME/Library/Logs/theme-push.log"
+ssh_opts=(-o BatchMode=yes -o ConnectTimeout=3)
+
+case "$1" in
+dark | true) dark=1 ;;
+light | false) dark=0 ;;
+"")
+    [ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" = "Dark" ] && dark=1 || dark=0
+    ;;
+*)
+    echo "usage: $(basename "$0") [dark|light]" >&2
+    exit 2
+    ;;
+esac
+
+if [ "$dark" = 1 ]; then mac_bool=true; win_light=0; else mac_bool=false; win_light=1; fi
+
+push_mac() { # host
+    # The remote's own dark-notify agent then syncs kitty there.
+    ssh "${ssh_opts[@]}" "$1" \
+        "osascript -e 'tell application \"System Events\" to tell appearance preferences to set dark mode to $mac_bool'"
+}
+
+push_windows() { # host
+    local key='HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
+    ssh "${ssh_opts[@]}" "$1" \
+        "reg add $key /v AppsUseLightTheme /t REG_DWORD /d $win_light /f >nul && reg add $key /v SystemUsesLightTheme /t REG_DWORD /d $win_light /f >nul"
+}
+
+{
+    echo "$(date '+%F %T') dark=$dark"
+    { push_mac mac-mini || echo "failed (exit $?)"; } 2>&1 | sed 's/^/  mac-mini: /' &
+    { push_windows ArKaos-Desktop-Dev || echo "failed (exit $?)"; } 2>&1 | grep -v -E '^\*\*|^$' | sed 's/^/  ArKaos-Desktop-Dev: /' &
+    wait
+} >>"$log" 2>&1
