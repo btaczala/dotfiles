@@ -4,10 +4,24 @@ local dapui = require('dapui')
 -- Adapter: lldb-dap ships with LLVM (brew install llvm / dnf install lldb).
 -- Absolute path required: with runInTerminal (cmake-tools default) lldb-dap
 -- re-executes itself via argv[0], which termopen resolves against the
--- project cwd if it's a bare name.
+-- project cwd if it's a bare name. On macOS it is usually not on PATH: Xcode
+-- and the Command Line Tools ship it (what `xcrun -f lldb-dap` finds).
+local function lldb_dap_path()
+  local candidates = {
+    vim.fn.exepath('lldb-dap'),
+    '/opt/homebrew/opt/llvm/bin/lldb-dap',
+    '/Applications/Xcode.app/Contents/Developer/usr/bin/lldb-dap',
+    '/Library/Developer/CommandLineTools/usr/bin/lldb-dap',
+  }
+  for _, path in ipairs(candidates) do
+    if path ~= '' and vim.fn.executable(path) == 1 then return path end
+  end
+  return 'lldb-dap'
+end
+
 dap.adapters.lldb = {
   type = 'executable',
-  command = vim.fn.exepath('lldb-dap'),
+  command = lldb_dap_path(),
   name = 'lldb',
 }
 
@@ -34,6 +48,17 @@ dap.configurations.cpp = {
   },
 }
 dap.configurations.c = dap.configurations.cpp
+
+-- Zig emits DWARF, so lldb-dap debugs it too. `zig build` installs to zig-out/bin.
+dap.configurations.zig = {
+  vim.tbl_extend('force', dap.configurations.cpp[1], {
+    name = 'Launch executable (zig-out/bin)',
+    program = function()
+      return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/zig-out/bin/', 'file')
+    end,
+  }),
+  dap.configurations.cpp[2],
+}
 
 dapui.setup()
 require('nvim-dap-virtual-text').setup({})

@@ -43,7 +43,7 @@ vim.keymap.set('n', '<leader>cP', function() vim.fn.setreg('+', vim.fn.expand('%
 vim.keymap.set('n', '<leader>d', function() vim.diagnostic.open_float() end, { desc = 'Show diagnostics' })
 vim.keymap.set('n', '<leader>qq', function() vim.diagnostic.setqflist() end, { desc = 'Diagnostics to quickfix' })
 
-vim.keymap.set('n', '<leader>jj', '<cmd>CMakeBuild<cr>', { desc = 'CMake build' })
+vim.keymap.set('n', '<leader>jj', function() require('config.build').build() end, { desc = 'Build (zig build / CMake)' })
 
 vim.keymap.set('n', '<leader>tr', function() require('neotest').run.run() end, { desc = 'Test run nearest' })
 vim.keymap.set('n', '<leader>tf', function() require('neotest').run.run(vim.fn.expand('%')) end, { desc = 'Test run file' })
@@ -53,7 +53,7 @@ vim.keymap.set('n', '<leader>tS', function() require('neotest').summary.toggle()
 vim.keymap.set('n', ']t', function() require('neotest').jump.next({ status = 'failed' }) end, { desc = 'Next failed test' })
 vim.keymap.set('n', '[t', function() require('neotest').jump.prev({ status = 'failed' }) end, { desc = 'Prev failed test' })
 
-vim.keymap.set('n', '<leader>rr', '<cmd>CMakeRun<cr>', { desc = 'CMake run target' })
+vim.keymap.set('n', '<leader>rr', function() require('config.build').run() end, { desc = 'Run (zig build run / CMake target)' })
 vim.keymap.set('n', '<leader>rst', '<cmd>CMakeSelectLaunchTarget<cr>', { desc = 'CMake select run target' })
 vim.keymap.set('n', '<leader>rsb', '<cmd>CMakeSelectBuildTarget<cr>', { desc = 'CMake select build target' })
 vim.keymap.set('n', '<leader>rsp', '<cmd>CMakeSelectBuildPreset<cr>', { desc = 'CMake select preset' })
