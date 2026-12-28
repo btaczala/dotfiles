@@ -16,6 +16,13 @@ function M.focused_nvim(block_id)
   return fg ~= nil and (fg.name == "nvim" or fg.name == "nvim.exe")
 end
 
+-- True when the pane runs on Windows. The config can run on another machine
+-- (Rex on the Mac attached to a Windows server), so os.getenv can't tell.
+function M.on_windows(block_id)
+  local p = rex.block.call(M.terminal, "process", { block_id = block_id })
+  return p ~= nil and p.home ~= nil and p.home:match("^%a:") ~= nil
+end
+
 -- True while a full-screen program (nvim, less, htop…) has the alternate screen.
 function M.alt_screen(block_id)
   local m = rex.block.call(M.terminal, "modes", { block_id = block_id })
