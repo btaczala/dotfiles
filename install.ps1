@@ -31,7 +31,18 @@ try {
     $allArgs = @('-d', $BaseDir) + $dotbotArgs + $args
     Write-Host "$python $dotbot $($allArgs -join ' ')"
     & $python $dotbot @allArgs
-    exit $LASTEXITCODE
+    $code = $LASTEXITCODE
+
+    # The profile is a one-line loader, not a link: shells inside Rex refuse links
+    # made without admin rights.
+    if ($OnWindows) {
+        $profilePath = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'PowerShell\Microsoft.PowerShell_profile.ps1'
+        if (-not (Test-Path $profilePath)) {
+            New-Item -ItemType Directory -Force (Split-Path $profilePath) | Out-Null
+            Set-Content $profilePath ". '$(Join-Path $BaseDir 'config\powershell\profile.ps1')'"
+        }
+    }
+    exit $code
 } finally {
     Pop-Location
 }

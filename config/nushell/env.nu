@@ -53,7 +53,3 @@ $env.STARSHIP_CONFIG = ($nu.home-dir | path join "dotfiles/config/starship.toml"
 if ($env.TERM_PROGRAM? == "rex") {
     $env.CLAUDE_CODE_FORCE_TERMINAL_IMAGES = "1"
 }
-
-# Per-OS additions; `source null` is a no-op.
-const os_env = if $nu.os-info.name == "windows" { $nu.default-config-dir | path join "windows/env.nu" } else { null }
-source $os_env

@@ -63,7 +63,3 @@ def --wrapped claude-personal [...args] {
 def --wrapped claude-work [...args] {
     with-env { CLAUDE_CONFIG_DIR: ($nu.home-dir | path join ".claude-work") } { ^claude ...$args }
 }
-
-# Per-OS additions; `source null` is a no-op.
-const os_config = if $nu.os-info.name == "windows" { $nu.default-config-dir | path join "windows/config.nu" } else { null }
-source $os_config
