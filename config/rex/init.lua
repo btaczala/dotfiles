@@ -4,6 +4,8 @@
 
 local panes = require("panes")
 
+local is_windows = os.getenv("OS") == "Windows_NT"
+
 -- ─── Pane navigation (Ctrl + j/k/l/;) ────────────────────────────────────────
 -- j=left, k=bottom, l=top, ;=right
 -- In nvim the key passes through to smart-splits.nvim, which runs `rex focus`
@@ -86,6 +88,8 @@ rex.action {
 }
 
 -- Floating lazygit; closes when lazygit exits. direnv exec loads .envrc, since no shell runs here
+-- (not on Windows, where direnv isn't installed)
+local lazygit_command = is_windows and { "lazygit" } or { "/opt/homebrew/bin/direnv", "exec", ".", "lazygit" }
 rex.action {
     name  = "lazygit",
     title = "Lazygit",
@@ -95,7 +99,7 @@ rex.action {
             focus  = true,
             layout = rex.layout.block {
                 flavor  = panes.shell,
-                options = { command = { "/opt/homebrew/bin/direnv", "exec", ".", "lazygit" }, cwd = panes.cwd(ctx.block_id) },
+                options = { command = lazygit_command, cwd = panes.cwd(ctx.block_id) },
             },
         }
         if err ~= nil then error(err, 0) end
@@ -110,7 +114,8 @@ rex.action {
         local text, err = panes.scrollback(ctx.block_id)
         if text == nil then error(err, 0) end
         local id = (ctx.block_id or "pane"):gsub("^block:", "")
-        local path = (os.getenv("TMPDIR") or "/tmp/") .. "rex-scrollback-" .. id .. ".txt"
+        local tmp = is_windows and os.getenv("TEMP") .. "\\" or os.getenv("TMPDIR") or "/tmp/"
+        local path = tmp .. "rex-scrollback-" .. id .. ".txt"
         local f = assert(io.open(path, "w"))
         f:write(text)
         f:close()

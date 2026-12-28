@@ -13,7 +13,7 @@ end
 -- Rex can't see smart-splits' IS_NVIM user var, so check the foreground process instead.
 function M.focused_nvim(block_id)
   local fg = foreground(block_id)
-  return fg ~= nil and fg.name == "nvim"
+  return fg ~= nil and (fg.name == "nvim" or fg.name == "nvim.exe")
 end
 
 -- True while a full-screen program (nvim, less, htop…) has the alternate screen.
