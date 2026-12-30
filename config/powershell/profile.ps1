@@ -38,6 +38,8 @@ function load_vs {
     if (-not $env:VSCMD_VER) {
         Write-Warning "VS dev shell setup failed:`n$($devShellOutput -join "`n")"
     }
+    # Ahead of the VS LLVM folder, whose older clangd would win otherwise.
+    $env:Path = "$env:LOCALAPPDATA\Microsoft\WinGet\Links;$env:Path"
 }
 Set-Alias pw_load_vs load_vs  # the old name
 
