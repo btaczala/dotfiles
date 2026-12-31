@@ -46,6 +46,8 @@ Set-Alias pw_load_vs load_vs  # the old name
 Import-Module posh-git
 Import-Module PSFzf
 Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
+# Option+Backspace; terminals that send it as ESC ^H come through with Ctrl set as well.
+Set-PSReadLineKeyHandler -Chord 'Alt+Backspace', 'Ctrl+Alt+Backspace', 'Ctrl+Alt+h' -Function BackwardKillWord
 oh-my-posh init pwsh --config ~/bartek_posh.json | Invoke-Expression
 
 Register-ArgumentCompleter -Native -CommandName just -ScriptBlock {
